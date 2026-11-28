@@ -1,6 +1,4 @@
-#include "uincampus/regles.hpp"
-#include "uincampus/saisie.hpp"
-#include "uincampus/version.hpp"
+#include "uincampus/uincampus.hpp"
 
 #include <algorithm>
 #include <array>
@@ -12,6 +10,7 @@
 #include <vector>
 
 int main() {
+    std::cout << uin::informationsConstruction() << '\n';
     constexpr std::size_t nbMentions = 5;
 
     const std::string ue = uin::lireTexte("Nom de l'UE : ");
