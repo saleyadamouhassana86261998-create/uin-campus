@@ -4,10 +4,15 @@ configure_file(
 )
 
 add_library(uincampus_core
+carte_campus.cpp
+
     version.cpp
     regles.cpp
     saisie.cpp
     calculs.cpp
+    note.cpp
+    ue.cpp
+    etudiant.cpp
 )
 
 add_library(uin::core ALIAS uincampus_core)

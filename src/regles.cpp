@@ -2,8 +2,7 @@
 
 namespace uin {
 
-Mention mentionPour(double moyenne)
-{
+Mention mentionPour(double moyenne) {
     int rang{0};
 
     for (double seuil : seuilsMentions) {
@@ -14,7 +13,6 @@ Mention mentionPour(double moyenne)
 
     return static_cast<Mention>(rang);
 }
-
 
 std::string_view libelle(Mention mention) {
     using enum Mention;

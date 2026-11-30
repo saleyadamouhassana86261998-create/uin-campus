@@ -4,3 +4,7 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
 #include "uincampus/version.hpp"
+
+#include "uincampus/etudiant.hpp"
+#include "uincampus/note.hpp"
+#include "uincampus/ue.hpp"

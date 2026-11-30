@@ -10,15 +10,10 @@ std::string_view version() {
 }
 
 std::string informationsConstruction() {
-    return std::format(
-        "Projet : {}\n"
-        "Version : {}\n"
-        "Compilateur : {} {}\n",
-        UIN_PROJECT_NAME,
-        UIN_VERSION,
-        UIN_COMPILER_ID,
-        UIN_COMPILER_VERSION
-    );
+    return std::format("Projet : {}\n"
+                       "Version : {}\n"
+                       "Compilateur : {} {}\n",
+                       UIN_PROJECT_NAME, UIN_VERSION, UIN_COMPILER_ID, UIN_COMPILER_VERSION);
 }
 
 } // namespace uin
