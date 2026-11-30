@@ -1,5 +1,4 @@
 #pragma once
-
 #include "uincampus/regles.hpp"
 
 namespace uin {
@@ -7,6 +6,7 @@ namespace uin {
 class Note {
   public:
     explicit Note(double valeur);
+    [[nodiscard]] static Note depuisBareme(double valeur, double bareme);
 
     [[nodiscard]] double valeur() const {
         return valeur_;

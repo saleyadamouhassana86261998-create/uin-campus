@@ -23,3 +23,5 @@ add_executable(demo_etudiant
 target_link_libraries(demo_etudiant
     PRIVATE uin::core
 )
+add_executable(demo_cycle_vie demo_cycle_vie.cpp)
+target_link_libraries(demo_cycle_vie PRIVATE uin::core)

@@ -1,39 +1,29 @@
 #include "uincampus/etudiant.hpp"
-
-#include <iomanip>
-#include <iostream>
+#include <print>
 
 int main() {
-    try {
-        uin::Etudiant etudiant{"UIN-2026-001", "Saley", "Hassana"};
+    const uin::UE programmation{"INF101", "Programmation C++", 6};
+    const uin::UE mathematiques{"MAT101", "Mathematiques", 5};
+    const uin::UE reseaux{"RES101", "Reseaux", 4};
 
-        uin::UE programmation{"INF101", "Programmation C++", 6, 3.0};
-        uin::UE mathematiques{"MAT101", "Mathematiques", 5, 2.0};
-        uin::UE reseaux{"RES101", "Reseaux", 4, 1.0};
+    uin::Etudiant etudiant{{.matricule = "UIN-2026-001", .nom = "Saley", .prenom = "Hassana"},
+                           {
+                               {.ue = programmation, .note = uin::Note{15}},
+                               {.ue = mathematiques, .note = uin::Note{12}},
+                               {.ue = reseaux, .note = uin::Note{8}},
+                           }};
 
-        etudiant.enregistrerResultat(programmation, uin::Note{15});
-        etudiant.enregistrerResultat(mathematiques, uin::Note{12});
-        etudiant.enregistrerResultat(reseaux, uin::Note{8});
+    std::println("ETUDIANT : {}", etudiant.nomComplet());
+    std::println("Matricule : {}", etudiant.matricule());
 
-        std::cout << "ETUDIANT : " << etudiant.nomComplet() << '\n';
-        std::cout << "Matricule : " << etudiant.matricule() << '\n';
-
-        std::cout << "\nRESULTATS :\n";
-
-        for (const auto &[ue, note] : etudiant.resultats()) {
-            std::cout << ue.code() << " - " << ue.intitule() << " : " << note.valeur() << "/20\n";
-        }
-
-        std::cout << std::fixed << std::setprecision(2);
-        std::cout << "\nMoyenne : " << etudiant.moyenne() << "/20\n";
-        std::cout << "Credits obtenus : " << etudiant.creditsObtenus() << '\n';
-        std::cout << "Credits inscrits : " << etudiant.creditsInscrits() << '\n';
-        std::cout << "Mention : " << uin::libelle(etudiant.mention()) << '\n';
-
-    } catch (const std::exception &e) {
-        std::cerr << "Erreur : " << e.what() << '\n';
-        return 1;
+    std::println("\nRESULTATS :");
+    for (const auto &resultat : etudiant.resultats()) {
+        std::println("{} - {} : {}/20", resultat.ue.code(), resultat.ue.intitule(),
+                     resultat.note.valeur());
     }
 
-    return 0;
+    std::println("\nMoyenne : {:.2f}/20", etudiant.moyenne());
+    std::println("Credits obtenus : {}", etudiant.creditsObtenus());
+    std::println("Credits inscrits : {}", etudiant.creditsInscrits());
+    std::println("Mention : {}", uin::libelle(etudiant.mention()));
 }
