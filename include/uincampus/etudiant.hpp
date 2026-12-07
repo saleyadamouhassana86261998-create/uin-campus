@@ -1,5 +1,6 @@
 #pragma once
 #include "uincampus/note.hpp"
+#include "uincampus/personne.hpp"
 #include "uincampus/ue.hpp"
 #include <initializer_list>
 #include <string>
@@ -18,27 +19,21 @@ struct ResultatUE {
     Note note;
 };
 
-class Etudiant {
+class Etudiant : public Personne {
   public:
     explicit Etudiant(Identite identite);
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
     [[nodiscard]] const std::string &matricule() const {
-        return identite_.matricule;
-    }
-    [[nodiscard]] const std::string &nom() const {
-        return identite_.nom;
-    }
-    [[nodiscard]] const std::string &prenom() const {
-        return identite_.prenom;
+        return matricule_;
     }
 
-    [[nodiscard]] std::string nomComplet() const;
     void enregistrerResultat(const UE &ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE> &resultats() const {
         return resultats_;
     }
+
     [[nodiscard]] bool aDesResultats() const {
         return !resultats_.empty();
     }
@@ -49,7 +44,7 @@ class Etudiant {
     [[nodiscard]] Mention mention() const;
 
   private:
-    Identite identite_;
+    std::string matricule_;
     std::vector<ResultatUE> resultats_;
 };
 

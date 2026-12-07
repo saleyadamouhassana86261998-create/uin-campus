@@ -13,6 +13,9 @@ carte_campus.cpp
     note.cpp
     ue.cpp
     etudiant.cpp
+    personne.cpp
+    enseignant.cpp
+    administratif.cpp
 )
 
 add_library(uin::core ALIAS uincampus_core)

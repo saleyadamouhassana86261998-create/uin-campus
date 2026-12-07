@@ -8,3 +8,7 @@
 #include "uincampus/etudiant.hpp"
 #include "uincampus/note.hpp"
 #include "uincampus/ue.hpp"
+
+#include "uincampus/administratif.hpp"
+#include "uincampus/enseignant.hpp"
+#include "uincampus/personne.hpp"
