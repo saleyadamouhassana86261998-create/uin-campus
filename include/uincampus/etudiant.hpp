@@ -21,6 +21,9 @@ struct ResultatUE {
 
 class Etudiant : public Personne {
   public:
+    [[nodiscard]] std::string_view statut() const override {
+        return "Étudiant";
+    }
     explicit Etudiant(Identite identite);
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 

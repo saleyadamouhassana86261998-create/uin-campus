@@ -73,5 +73,7 @@ double lireNote(std::string_view invite) {
 
     return noteMin;
 }
-
+double saisirNoteFinale(std::string_view invite) {
+    return lireNote(invite);
+}
 } // namespace uin

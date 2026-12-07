@@ -7,6 +7,9 @@ namespace uin {
 
 class Administratif final : public Personne {
   public:
+    [[nodiscard]] std::string_view statut() const override {
+        return "Administratif";
+    }
     Administratif(EtatCivil etatCivil, std::string service, std::string fonction);
 
     [[nodiscard]] const std::string &service() const {

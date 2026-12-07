@@ -12,3 +12,6 @@
 #include "uincampus/administratif.hpp"
 #include "uincampus/enseignant.hpp"
 #include "uincampus/personne.hpp"
+
+#include "uincampus/annuaire.hpp"
+#include "uincampus/evaluation.hpp"

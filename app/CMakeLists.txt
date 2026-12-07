@@ -32,3 +32,14 @@ add_executable(demo_monitorat demo_monitorat.cpp)
 
 add_executable(demo_personnes demo_personnes.cpp)
 target_link_libraries(demo_personnes PRIVATE uin::core)
+
+add_executable(demo_notifications demo_notifications.cpp)
+target_link_libraries(demo_notifications PRIVATE uin::core)
+
+add_executable(demo_annuaire demo_annuaire.cpp)
+target_link_libraries(demo_annuaire PRIVATE uin::core)
+
+add_executable(demo_evaluation demo_evaluation.cpp)
+target_link_libraries(demo_evaluation PRIVATE uin::core)
+add_executable(demo_saisie demo_saisie.cpp)
+target_link_libraries(demo_saisie PRIVATE uin::core)

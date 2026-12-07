@@ -14,6 +14,9 @@ carte_campus.cpp
     ue.cpp
     etudiant.cpp
     personne.cpp
+    notificateur.cpp
+    annuaire.cpp
+    evaluation.cpp
     enseignant.cpp
     administratif.cpp
 )

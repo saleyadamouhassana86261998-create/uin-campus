@@ -19,7 +19,8 @@ int main() {
     std::vector<double> notes;
 
     for (int i = 1; i <= nb; ++i) {
-        notes.push_back(uin::lireNote("Note de l'etudiant " + std::to_string(i) + " : "));
+        notes.push_back(
+            uin::saisirNoteFinale("Note finale de l'etudiant " + std::to_string(i) + " : "));
     }
 
     double minimum = uin::noteMax;

@@ -14,6 +14,9 @@ enum class Grade { Assistant, MaitreAssistant, MaitreDeConferences, Professeur }
 
 class Enseignant : public Personne {
   public:
+    [[nodiscard]] std::string_view statut() const override {
+        return "Enseignant";
+    }
     Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite);
 
     [[nodiscard]] Grade grade() const {
@@ -22,7 +25,7 @@ class Enseignant : public Personne {
     [[nodiscard]] const std::string &specialite() const {
         return specialite_;
     }
-    [[nodiscard]] std::string nomComplet() const;
+    [[nodiscard]] std::string nomComplet() const override;
 
     void attribuerUE(std::string codeUE);
 
