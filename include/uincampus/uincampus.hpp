@@ -15,3 +15,4 @@
 
 #include "uincampus/annuaire.hpp"
 #include "uincampus/evaluation.hpp"
+#include "uincampus/promotion.hpp"

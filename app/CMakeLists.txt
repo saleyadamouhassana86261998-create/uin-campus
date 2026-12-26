@@ -43,3 +43,11 @@ add_executable(demo_evaluation demo_evaluation.cpp)
 target_link_libraries(demo_evaluation PRIVATE uin::core)
 add_executable(demo_saisie demo_saisie.cpp)
 target_link_libraries(demo_saisie PRIVATE uin::core)
+
+add_executable(demo_tableau_notes demo_tableau_notes.cpp)
+target_link_libraries(demo_tableau_notes PRIVATE uin::core)
+
+add_executable(demo_performances demo_performances.cpp)
+target_link_libraries(demo_performances PRIVATE uin::core)
+add_executable(demo_promotion demo_promotion.cpp)
+target_link_libraries(demo_promotion PRIVATE uin::core)

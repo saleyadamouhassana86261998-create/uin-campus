@@ -31,7 +31,7 @@ class Etudiant : public Personne {
         return matricule_;
     }
 
-    void enregistrerResultat(const UE &ue, Note note);
+    void enregistrerResultat(UE ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE> &resultats() const {
         return resultats_;

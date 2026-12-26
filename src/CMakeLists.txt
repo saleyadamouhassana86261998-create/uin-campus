@@ -17,6 +17,7 @@ carte_campus.cpp
     notificateur.cpp
     annuaire.cpp
     evaluation.cpp
+    promotion.cpp
     enseignant.cpp
     administratif.cpp
 )
