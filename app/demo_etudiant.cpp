@@ -1,29 +1,29 @@
 #include "uincampus/etudiant.hpp"
+
 #include <print>
 
 int main() {
-    const uin::UE programmation{"INF101", "Programmation C++", 6};
-    const uin::UE mathematiques{"MAT101", "Mathematiques", 5};
-    const uin::UE reseaux{"RES101", "Reseaux", 4};
+    using namespace uin;
 
-    uin::Etudiant etudiant{{.matricule = "UIN-2026-001", .nom = "Saley", .prenom = "Hassana"},
-                           {
-                               {.ue = programmation, .note = uin::Note{15}},
-                               {.ue = mathematiques, .note = uin::Note{12}},
-                               {.ue = reseaux, .note = uin::Note{8}},
-                           }};
+    UE programmation{"INF201", "Programmation C++", 6, 2.0};
+    UE reseaux{"RES202", "Reseaux", 5, 1.0};
 
-    std::println("ETUDIANT : {}", etudiant.nomComplet());
+    Etudiant etudiant{
+        Identite{
+            .matricule = Matricule{"UIN-2026-001"},
+            .nom = "Garba",
+            .prenom = "Ibrahim"
+        },
+        {
+            {programmation, Note{16.0}},
+            {reseaux, Note{14.0}}
+        }
+    };
+
     std::println("Matricule : {}", etudiant.matricule());
-
-    std::println("\nRESULTATS :");
-    for (const auto &resultat : etudiant.resultats()) {
-        std::println("{} - {} : {}/20", resultat.ue.code(), resultat.ue.intitule(),
-                     resultat.note.valeur());
-    }
-
-    std::println("\nMoyenne : {:.2f}/20", etudiant.moyenne());
+    std::println("Moyenne : {:.2f}/20", etudiant.moyenne());
     std::println("Credits obtenus : {}", etudiant.creditsObtenus());
     std::println("Credits inscrits : {}", etudiant.creditsInscrits());
-    std::println("Mention : {}", uin::libelle(etudiant.mention()));
+
+    return 0;
 }

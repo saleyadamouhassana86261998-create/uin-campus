@@ -5,11 +5,13 @@
 namespace uin {
 
 Etudiant::Etudiant(Identite identite)
-    : Personne{EtatCivil{.nom = std::move(identite.nom), .prenom = std::move(identite.prenom)}},
+    : Personne{
+          EtatCivil{
+              .nom = std::move(identite.nom),
+              .prenom = std::move(identite.prenom)
+          }
+      },
       matricule_{std::move(identite.matricule)} {
-    if (matricule_.empty()) {
-        throw std::invalid_argument("Le matricule est obligatoire");
-    }
 }
 
 Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)

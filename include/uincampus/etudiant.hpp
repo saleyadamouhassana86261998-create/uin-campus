@@ -1,15 +1,19 @@
 #pragma once
+
+#include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
 #include "uincampus/personne.hpp"
 #include "uincampus/ue.hpp"
+
 #include <initializer_list>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace uin {
 
 struct Identite {
-    std::string matricule;
+    Matricule matricule;
     std::string nom;
     std::string prenom;
 };
@@ -20,20 +24,22 @@ struct ResultatUE {
 };
 
 class Etudiant : public Personne {
-  public:
+public:
     [[nodiscard]] std::string_view statut() const override {
         return "Étudiant";
     }
-    explicit Etudiant(Identite identite);
-    Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string &matricule() const {
-        return matricule_;
+    explicit Etudiant(Identite identite);
+    Etudiant(Identite identite,
+             std::initializer_list<ResultatUE> resultats);
+
+    [[nodiscard]] const std::string& matricule() const {
+        return matricule_.texte();
     }
 
     void enregistrerResultat(UE ue, Note note);
 
-    [[nodiscard]] const std::vector<ResultatUE> &resultats() const {
+    [[nodiscard]] const std::vector<ResultatUE>& resultats() const {
         return resultats_;
     }
 
@@ -46,8 +52,8 @@ class Etudiant : public Personne {
     [[nodiscard]] int creditsInscrits() const;
     [[nodiscard]] Mention mention() const;
 
-  private:
-    std::string matricule_;
+private:
+    Matricule matricule_;
     std::vector<ResultatUE> resultats_;
 };
 

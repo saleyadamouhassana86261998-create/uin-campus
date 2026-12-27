@@ -1,72 +1,73 @@
-#include "uincampus/uincampus.hpp"
+#include "uincampus/promotion.hpp"
 
 #include <print>
-#include <string>
+
+using namespace uin;
 
 int main() {
-    using namespace uin;
+    std::println("=== GESTION DE LA PROMOTION ===");
 
-    Promotion promotion{"Informatique 2026"};
+    Promotion promotion{"L2 Reseaux et Telecommunications"};
 
-    UE programmation{"INF201", "Programmation C++", 6, 2.0};
-    UE reseaux{"RES202", "Reseaux", 5, 1.0};
-
+    // Création des étudiants
     Etudiant etudiant1{
-    Identite{
-        .matricule = "ETU001",
-        .nom = "Garba",
-        .prenom = "Ibrahim"
-    }
-};
+        Identite{
+            Matricule{"UIN-2026-001"},
+            "Garba",
+            "Ibrahim"
+        }
+    };
 
     Etudiant etudiant2{
-    Identite{
-        .matricule = "ETU002",
-        .nom = "Souley",
-        .prenom = "Aicha"
-    }
-};
+        Identite{
+            Matricule{"UIN-2026-002"},
+            "Souley",
+            "Aicha"
+        }
+    };
 
-    etudiant1.enregistrerResultat(programmation, Note{16.0});
-    etudiant1.enregistrerResultat(reseaux, Note{14.0});
+    // Enregistrement des résultats
+    etudiant1.enregistrerResultat(UE{"INF201", 5}, Note{15.0});
+    etudiant2.enregistrerResultat(UE{"INF201", 5}, Note{13.5});
 
-    etudiant2.enregistrerResultat(programmation, Note{12.0});
-    etudiant2.enregistrerResultat(reseaux, Note{15.0});
-
-    promotion.inscrire(std::move(etudiant1));
-    promotion.inscrire(std::move(etudiant2));
+    // Inscription dans la promotion
+    promotion.inscrire(etudiant1);
+    promotion.inscrire(etudiant2);
 
     std::println("Promotion : {}", promotion.nom());
 
-    std::println(
-        "ETU001 inscrit : {}",
-        promotion.estInscrit("ETU001")
-    );
+    // Recherche
+    std::println("\n=== RECHERCHE ===");
 
-    const Etudiant* trouve = promotion.chercher("ETU001");
+    const Etudiant* trouve = promotion.chercher("UIN-2026-001");
 
     if (trouve != nullptr) {
         std::println("Etudiant trouve : {}", trouve->matricule());
+    } else {
+        std::println("Etudiant introuvable");
     }
 
+    // Classement
     std::println("\n=== CLASSEMENT ===");
 
-    for (const Etudiant* etudiant : promotion.classement()) {
+    for (const Promotion::LigneClassement& ligne : promotion.classement()) {
         std::println(
-            "{} : moyenne = {:.2f}/20",
-            etudiant->matricule(),
-            etudiant->moyenne()
+            "Rang {} : {} : moyenne = {:.2f}/20",
+            ligne.rang,
+            ligne.etudiant->matricule(),
+            ligne.etudiant->moyenne()
         );
     }
 
+    // Suppression
     std::println(
-        "\nSuppression ETU002 : {}",
-        promotion.retirer("ETU002")
+        "\nSuppression UIN-2026-002 : {}",
+        promotion.retirer("UIN-2026-002")
     );
 
     std::println(
-        "ETU002 inscrit : {}",
-        promotion.estInscrit("ETU002")
+        "UIN-2026-002 inscrit : {}",
+        promotion.estInscrit("UIN-2026-002")
     );
 
     return 0;

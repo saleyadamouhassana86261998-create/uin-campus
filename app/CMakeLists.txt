@@ -51,3 +51,8 @@ add_executable(demo_performances demo_performances.cpp)
 target_link_libraries(demo_performances PRIVATE uin::core)
 add_executable(demo_promotion demo_promotion.cpp)
 target_link_libraries(demo_promotion PRIVATE uin::core)
+
+add_executable(demo_examen demo_examen.cpp)
+target_link_libraries(demo_examen PRIVATE uin::core)
+add_executable(demo_matricule demo_matricule.cpp)
+target_link_libraries(demo_matricule PRIVATE uin::core)

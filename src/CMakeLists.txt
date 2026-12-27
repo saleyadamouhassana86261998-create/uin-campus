@@ -20,6 +20,8 @@ carte_campus.cpp
     promotion.cpp
     enseignant.cpp
     administratif.cpp
+    examen.cpp
+    matricule.cpp
 )
 
 add_library(uin::core ALIAS uincampus_core)

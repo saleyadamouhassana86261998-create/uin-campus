@@ -7,7 +7,13 @@ void afficherSignataire(std::string_view role, const uin::Personne &personne) {
 }
 
 int main() {
-    uin::Etudiant etudiant{{.matricule = "UIN-2026-042", .nom = "Garba", .prenom = "Ibrahim"}};
+    uin::Etudiant etudiant{
+    uin::Identite{
+        .matricule = uin::Matricule{"UIN-2026-042"},
+        .nom = "Garba",
+        .prenom = "Ibrahim"
+    }
+};
 
     uin::Enseignant enseignant{
         {.nom = "Garba", .prenom = "Ibrahim"}, uin::Grade::MaitreAssistant, "Informatique"};

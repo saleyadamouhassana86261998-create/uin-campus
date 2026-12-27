@@ -2,6 +2,7 @@
 
 #include "uincampus/etudiant.hpp"
 
+#include <cstddef>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -10,6 +11,13 @@ namespace uin {
 
 class Promotion {
 public:
+    static constexpr std::size_t effectifMax = 200;
+
+    struct LigneClassement {
+        int rang;
+        const Etudiant* etudiant;
+    };
+
     explicit Promotion(std::string nom);
 
     void inscrire(Etudiant etudiant);
@@ -20,7 +28,7 @@ public:
 
     bool retirer(std::string_view matricule);
 
-    [[nodiscard]] std::vector<const Etudiant*> classement() const;
+    [[nodiscard]] std::vector<LigneClassement> classement() const;
 
     [[nodiscard]] const std::string& nom() const {
         return nom_;
