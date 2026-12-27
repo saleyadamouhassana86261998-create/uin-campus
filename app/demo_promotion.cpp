@@ -1,4 +1,6 @@
 #include "uincampus/promotion.hpp"
+#include <stdexcept>
+#include <utility>
 
 #include <print>
 
@@ -27,12 +29,43 @@ int main() {
     };
 
     // Enregistrement des résultats
-    etudiant1.enregistrerResultat(UE{"INF201", 5}, Note{15.0});
-    etudiant2.enregistrerResultat(UE{"INF201", 5}, Note{13.5});
+    etudiant1.enregistrerResultat(UE{"INF201", "Programmation C++", 5}, Note{15.0});
+    etudiant2.enregistrerResultat(UE{"INF201", "Programmation C++", 5}, Note{15.0});
 
     // Inscription dans la promotion
     promotion.inscrire(etudiant1);
     promotion.inscrire(etudiant2);
+
+    // Test de la capacite maximale
+    std::println("\n=== TEST DE LA CAPACITE MAXIMALE ===");
+
+    Matricule::Generateur generateur{2026, 2};
+
+    for (int i = 3; i <= 200; ++i) {
+        Etudiant etudiant{
+            Identite{
+                generateur.suivant(),
+                "Test",
+                "Etudiant"
+            }
+        };
+        promotion.inscrire(std::move(etudiant));
+    }
+
+    std::println("200 etudiants inscrits avec succes.");
+
+    try {
+        Etudiant etudiant201{
+            Identite{
+                generateur.suivant(),
+                "Test",
+                "Etudiant"
+            }
+        };
+        promotion.inscrire(std::move(etudiant201));
+    } catch (const std::length_error& erreur) {
+        std::println("Inscription du 201e etudiant refusee : {}", erreur.what());
+    }
 
     std::println("Promotion : {}", promotion.nom());
 
