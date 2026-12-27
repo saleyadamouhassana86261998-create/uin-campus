@@ -1,8 +1,9 @@
 #include "uincampus/promotion.hpp"
-#include <stdexcept>
-#include <utility>
+#include "uincampus/semestre.hpp"
 
 #include <print>
+#include <stdexcept>
+#include <utility>
 
 using namespace uin;
 
@@ -11,20 +12,21 @@ int main() {
 
     Promotion promotion{"L2 Reseaux et Telecommunications"};
 
-    // Création des étudiants
+    Semestre semestre{"Semestre 1"};
+    auto ueProgrammation = semestre.ajouterUE(UE{"INF201", "Programmation C++", 5});
+
     Etudiant etudiant1{Identite{Matricule{"UIN-2026-001"}, "Garba", "Ibrahim"}};
 
     Etudiant etudiant2{Identite{Matricule{"UIN-2026-002"}, "Souley", "Aicha"}};
 
-    // Enregistrement des résultats
-    etudiant1.enregistrerResultat(UE{"INF201", "Programmation C++", 5}, Note{15.0});
-    etudiant2.enregistrerResultat(UE{"INF201", "Programmation C++", 5}, Note{15.0});
+    etudiant1.enregistrerResultat(ueProgrammation, Note{15.0});
+    etudiant2.enregistrerResultat(ueProgrammation, Note{15.0});
 
-    // Inscription dans la promotion
+    std::println("UE partagee par les deux etudiants : {}", ueProgrammation.use_count());
+
     promotion.inscrire(etudiant1);
     promotion.inscrire(etudiant2);
 
-    // Test de la capacite maximale
     std::println("\n=== TEST DE LA CAPACITE MAXIMALE ===");
 
     Matricule::Generateur generateur{2026, 2};
@@ -45,7 +47,6 @@ int main() {
 
     std::println("Promotion : {}", promotion.nom());
 
-    // Recherche
     std::println("\n=== RECHERCHE ===");
 
     const Etudiant *trouve = promotion.chercher("UIN-2026-001");
@@ -56,7 +57,6 @@ int main() {
         std::println("Etudiant introuvable");
     }
 
-    // Classement
     std::println("\n=== CLASSEMENT ===");
 
     for (const Promotion::LigneClassement &ligne : promotion.classement()) {
@@ -64,7 +64,6 @@ int main() {
                      ligne.etudiant->moyenne());
     }
 
-    // Suppression
     std::println("\nSuppression UIN-2026-002 : {}", promotion.retirer("UIN-2026-002"));
 
     std::println("UIN-2026-002 inscrit : {}", promotion.estInscrit("UIN-2026-002"));

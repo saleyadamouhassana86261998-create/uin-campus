@@ -1,8 +1,10 @@
 #pragma once
 
-#include <initializer_list>
+#include "uincampus/note.hpp"
+
+#include <cstddef>
+#include <span>
 #include <string_view>
-#include <vector>
 
 namespace uin {
 
@@ -10,60 +12,89 @@ class ModeEvaluation {
   public:
     virtual ~ModeEvaluation() = default;
 
-    [[nodiscard]] double calculerNoteFinale() const;
-
     [[nodiscard]] virtual std::string_view nomMode() const = 0;
+    [[nodiscard]] virtual std::string_view description() const = 0;
+    [[nodiscard]] virtual std::size_t nombreEpreuves() const = 0;
+    [[nodiscard]] virtual std::string_view libelleEpreuve(std::size_t indice) const = 0;
+
+    [[nodiscard]] Note noteFinale(std::span<const Note> epreuves) const;
 
   protected:
-    virtual void valider() const = 0;
-    [[nodiscard]] virtual double calculer() const = 0;
+    virtual void valider(std::span<const Note> epreuves) const = 0;
+    [[nodiscard]] virtual double calculer(std::span<const Note> epreuves) const = 0;
 };
 
 class ExamenSeul final : public ModeEvaluation {
   public:
-    explicit ExamenSeul(double examen);
-
     [[nodiscard]] std::string_view nomMode() const override {
         return "Examen seul";
     }
 
-  private:
-    void valider() const override;
-    [[nodiscard]] double calculer() const override;
+    [[nodiscard]] std::string_view description() const override {
+        return "100 % examen";
+    }
 
-    double examen_;
+    [[nodiscard]] std::size_t nombreEpreuves() const override {
+        return 1;
+    }
+
+    [[nodiscard]] std::string_view libelleEpreuve(std::size_t indice) const override;
+
+  protected:
+    void valider(std::span<const Note> epreuves) const override;
+    [[nodiscard]] double calculer(std::span<const Note> epreuves) const override;
 };
 
 class ControleContinuExamen final : public ModeEvaluation {
   public:
-    ControleContinuExamen(double controleContinu, double examen, double poidsCC);
+    explicit ControleContinuExamen(double poidsCC = 0.40);
 
     [[nodiscard]] std::string_view nomMode() const override {
         return "Contrôle continu + examen";
     }
 
-  private:
-    void valider() const override;
-    [[nodiscard]] double calculer() const override;
+    [[nodiscard]] std::string_view description() const override {
+        return "Contrôle continu + examen";
+    }
 
-    double controleContinu_;
-    double examen_;
+    [[nodiscard]] std::size_t nombreEpreuves() const override {
+        return 2;
+    }
+
+    [[nodiscard]] std::string_view libelleEpreuve(std::size_t indice) const override;
+
+  protected:
+    void valider(std::span<const Note> epreuves) const override;
+    [[nodiscard]] double calculer(std::span<const Note> epreuves) const override;
+
+  private:
     double poidsCC_;
 };
 
 class MoyenneDevoirs final : public ModeEvaluation {
   public:
-    MoyenneDevoirs(std::initializer_list<double> devoirs);
+    explicit MoyenneDevoirs(std::size_t nombre = 3);
 
     [[nodiscard]] std::string_view nomMode() const override {
         return "Moyenne des devoirs";
     }
 
-  private:
-    void valider() const override;
-    [[nodiscard]] double calculer() const override;
+    [[nodiscard]] std::string_view description() const override {
+        return "Moyenne des devoirs";
+    }
 
-    std::vector<double> devoirs_;
+    [[nodiscard]] std::size_t nombreEpreuves() const override {
+        return nombre_;
+    }
+
+    [[nodiscard]] std::string_view libelleEpreuve(std::size_t indice) const override;
+
+  protected:
+    void valider(std::span<const Note> epreuves) const override;
+    [[nodiscard]] double calculer(std::span<const Note> epreuves) const override;
+
+  private:
+    std::size_t nombre_;
 };
 
 } // namespace uin

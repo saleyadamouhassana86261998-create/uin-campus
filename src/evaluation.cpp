@@ -1,58 +1,86 @@
 #include "uincampus/evaluation.hpp"
 
+#include <format>
 #include <numeric>
 #include <stdexcept>
 
 namespace uin {
 
-double ModeEvaluation::calculerNoteFinale() const {
-    valider();
-    return calculer();
+Note ModeEvaluation::noteFinale(std::span<const Note> epreuves) const {
+    valider(epreuves);
+    return Note{calculer(epreuves)};
 }
 
-ExamenSeul::ExamenSeul(double examen) : examen_(examen) {}
+std::string_view ExamenSeul::libelleEpreuve(std::size_t indice) const {
+    if (indice != 0) {
+        throw std::out_of_range("Indice d'épreuve invalide.");
+    }
+    return "Examen";
+}
 
-void ExamenSeul::valider() const {
-    if (examen_ < 0.0 || examen_ > 20.0) {
-        throw std::invalid_argument("Note d'examen invalide.");
+void ExamenSeul::valider(std::span<const Note> epreuves) const {
+    if (epreuves.size() != nombreEpreuves()) {
+        throw std::invalid_argument("Examen seul : une note est requise.");
     }
 }
 
-double ExamenSeul::calculer() const {
-    return examen_;
+double ExamenSeul::calculer(std::span<const Note> epreuves) const {
+    return epreuves[0].valeur();
 }
 
-ControleContinuExamen::ControleContinuExamen(double controleContinu, double examen, double poidsCC)
-    : controleContinu_(controleContinu), examen_(examen), poidsCC_(poidsCC) {}
-
-void ControleContinuExamen::valider() const {
-    if (controleContinu_ < 0.0 || controleContinu_ > 20.0 || examen_ < 0.0 || examen_ > 20.0 ||
-        poidsCC_ < 0.0 || poidsCC_ > 1.0) {
-        throw std::invalid_argument("Paramètres d'évaluation invalides.");
+ControleContinuExamen::ControleContinuExamen(double poidsCC) : poidsCC_{poidsCC} {
+    if (poidsCC_ < 0.0 || poidsCC_ > 1.0) {
+        throw std::invalid_argument("Poids du contrôle continu invalide.");
     }
 }
 
-double ControleContinuExamen::calculer() const {
-    return controleContinu_ * poidsCC_ + examen_ * (1.0 - poidsCC_);
+std::string_view ControleContinuExamen::libelleEpreuve(std::size_t indice) const {
+    if (indice == 0) {
+        return "Contrôle continu";
+    }
+    if (indice == 1) {
+        return "Examen";
+    }
+    throw std::out_of_range("Indice d'épreuve invalide.");
 }
 
-MoyenneDevoirs::MoyenneDevoirs(std::initializer_list<double> devoirs) : devoirs_(devoirs) {}
+void ControleContinuExamen::valider(std::span<const Note> epreuves) const {
+    if (epreuves.size() != nombreEpreuves()) {
+        throw std::invalid_argument("Deux notes sont requises.");
+    }
+}
 
-void MoyenneDevoirs::valider() const {
-    if (devoirs_.empty()) {
+double ControleContinuExamen::calculer(std::span<const Note> epreuves) const {
+    return epreuves[0].valeur() * poidsCC_ +
+           epreuves[1].valeur() * (1.0 - poidsCC_);
+}
+
+MoyenneDevoirs::MoyenneDevoirs(std::size_t nombre) : nombre_{nombre} {
+    if (nombre_ == 0) {
         throw std::invalid_argument("Il faut au moins un devoir.");
     }
+}
 
-    for (double note : devoirs_) {
-        if (note < 0.0 || note > 20.0) {
-            throw std::invalid_argument("Une note de devoir est invalide.");
-        }
+std::string_view MoyenneDevoirs::libelleEpreuve(std::size_t indice) const {
+    if (indice >= nombre_) {
+        throw std::out_of_range("Indice de devoir invalide.");
+    }
+    return "Devoir";
+}
+
+void MoyenneDevoirs::valider(std::span<const Note> epreuves) const {
+    if (epreuves.size() != nombre_) {
+        throw std::invalid_argument(
+            std::format("{} note(s) de devoir sont requises.", nombre_));
     }
 }
 
-double MoyenneDevoirs::calculer() const {
-    const double somme = std::accumulate(devoirs_.begin(), devoirs_.end(), 0.0);
-    return somme / static_cast<double>(devoirs_.size());
+double MoyenneDevoirs::calculer(std::span<const Note> epreuves) const {
+    double somme = 0.0;
+    for (const Note &note : epreuves) {
+        somme += note.valeur();
+    }
+    return somme / static_cast<double>(epreuves.size());
 }
 
 } // namespace uin

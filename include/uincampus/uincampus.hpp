@@ -11,8 +11,10 @@
 
 #include "uincampus/administratif.hpp"
 #include "uincampus/enseignant.hpp"
+#include "uincampus/departement.hpp"
 #include "uincampus/personne.hpp"
 
 #include "uincampus/annuaire.hpp"
 #include "uincampus/evaluation.hpp"
 #include "uincampus/promotion.hpp"
+#include "uincampus/semestre.hpp"

@@ -1,82 +1,59 @@
 #include "uincampus/uincampus.hpp"
 
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstddef>
 #include <iomanip>
 #include <iostream>
-#include <string>
-#include <vector>
+#include <memory>
+#include <print>
 
 int main() {
-    std::cout << uin::informationsConstruction() << '\n';
-    constexpr std::size_t nbMentions = 5;
+    using namespace uin;
 
-    const std::string ue = uin::lireTexte("Nom de l'UE : ");
-    const int nb = uin::lireEntier("Nombre d'etudiants (1 a 200) : ", 1, 200);
+    std::println("====================================");
+    std::println("       GESTION DU SEMESTRE UIN");
+    std::println("====================================");
 
-    std::vector<double> notes;
+    Semestre semestre{"Semestre 1"};
 
-    for (int i = 1; i <= nb; ++i) {
-        notes.push_back(
-            uin::saisirNoteFinale("Note finale de l'etudiant " + std::to_string(i) + " : "));
+    auto modeCC = std::make_shared<const ControleContinuExamen>(0.40);
+    auto modeDevoirs = std::make_shared<const MoyenneDevoirs>(3);
+
+    auto programmation = semestre.ajouterUE(UE{"INF201", "Programmation C++", 6, 2.0});
+
+    auto reseaux = semestre.ajouterUE(UE{"RES202", "Reseaux informatiques", 5, 1.5, modeCC});
+
+    auto mathematiques = semestre.ajouterUE(UE{"MAT203", "Mathematiques", 4, 1.0, modeDevoirs});
+
+    std::string nom = lireTexte("Nom de l'etudiant : ");
+    std::string prenom = lireTexte("Prenom de l'etudiant : ");
+
+    Etudiant etudiant{Identite{Matricule{"UIN-2026-001"}, nom, prenom}};
+
+    for (const auto &ue : semestre.ues()) {
+        Note note = saisirNoteFinale(*ue);
+        etudiant.enregistrerResultat(ue, note);
     }
 
-    double minimum = uin::noteMax;
-    double maximum = uin::noteMin;
-    double somme = 0.0;
-    int admis = 0;
+    std::println("\n========== RELEVE DE NOTES ==========");
+    std::println("Etudiant : {} {}", prenom, nom);
+    std::println("Matricule : {}", etudiant.matricule());
+    std::println("Semestre : {}", semestre.libelle());
 
-    std::array<int, nbMentions> repartition{};
+    std::println("\n{:<10} {:<28} {:>10}", "Code", "UE", "Note");
+    std::println("-----------------------------------------------");
 
-    for (double note : notes) {
-        minimum = std::min(minimum, note);
-        maximum = std::max(maximum, note);
-        somme += note;
-
-        if (note >= uin::seuilValidation) {
-            ++admis;
-        }
-
-        const auto mention = uin::mentionPour(note);
-        ++repartition[static_cast<std::size_t>(mention)];
+    for (const auto &resultat : etudiant.resultats()) {
+        std::println("{:<10} {:<28} {:>8.2f}/20", resultat.ue->code(), resultat.ue->intitule(),
+                     resultat.note.valeur());
     }
 
-    const double taille = static_cast<double>(notes.size());
-    const double moyenne = somme / taille;
+    std::println("-----------------------------------------------");
+    std::println("Moyenne generale : {:.2f}/20", etudiant.moyenne());
+    std::println("Credits obtenus : {}", etudiant.creditsObtenus());
+    std::println("Credits inscrits : {}", etudiant.creditsInscrits());
+    std::println("Mention : {}", etudiant.mention());
+    std::println("Total credits du semestre : {}", semestre.totalCredits());
 
-    double sommeEcarts = 0.0;
-
-    for (double note : notes) {
-        const double ecart = note - moyenne;
-        sommeEcarts += ecart * ecart;
-    }
-
-    const double ecartType = std::sqrt(sommeEcarts / taille);
-
-    std::cout << std::fixed << std::setprecision(2);
-
-    std::cout << "\nStatistiques — " << ue << " (" << nb << " etudiants)\n";
-
-    std::cout << "------------------------------------------\n";
-    std::cout << "Note minimale : " << minimum << '\n';
-    std::cout << "Note maximale : " << maximum << '\n';
-    std::cout << "Moyenne       : " << moyenne << '\n';
-    std::cout << "Ecart-type    : " << ecartType << '\n';
-
-    std::cout << std::setprecision(1);
-    std::cout << "Admis         : " << admis << " (" << 100.0 * admis / taille << " %)\n";
-
-    std::cout << "\nRepartition par mention\n";
-
-    for (std::size_t i = 0; i < nbMentions; ++i) {
-        const auto mention = static_cast<uin::Mention>(i);
-
-        std::cout << uin::libelle(mention) << " : "
-                  << std::string(static_cast<std::size_t>(repartition[i]), '*') << " ("
-                  << repartition[i] << ")\n";
-    }
+    std::println("\n====================================");
 
     return 0;
 }

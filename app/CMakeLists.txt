@@ -62,3 +62,9 @@ target_link_libraries(demo_matrice PRIVATE uin::core)
 
 add_executable(demo_note demo_note.cpp)
 target_link_libraries(demo_note PRIVATE uin::core)
+
+add_executable(demo_departement demo_departement.cpp)
+target_link_libraries(demo_departement PRIVATE uin::core)
+
+add_executable(demo_semestre demo_semestre.cpp)
+target_link_libraries(demo_semestre PRIVATE uin::core)

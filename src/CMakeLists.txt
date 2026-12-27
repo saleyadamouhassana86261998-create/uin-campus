@@ -12,6 +12,7 @@ carte_campus.cpp
     calculs.cpp
     note.cpp
     ue.cpp
+    semestre.cpp
     etudiant.cpp
     personne.cpp
     notificateur.cpp
@@ -19,6 +20,7 @@ carte_campus.cpp
     evaluation.cpp
     promotion.cpp
     enseignant.cpp
+    departement.cpp
     administratif.cpp
     examen.cpp
     matricule.cpp

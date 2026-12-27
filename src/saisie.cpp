@@ -77,3 +77,27 @@ double saisirNoteFinale(std::string_view invite) {
     return lireNote(invite);
 }
 } // namespace uin
+
+#include "uincampus/ue.hpp"
+
+#include <vector>
+
+namespace uin {
+
+Note saisirNoteFinale(const UE &ue) {
+    const ModeEvaluation &mode = ue.evaluation();
+    std::vector<Note> epreuves;
+
+    std::cout << "\nUE : " << ue.code() << " - " << ue.intitule() << '\n';
+    std::cout << "Mode : " << mode.nomMode() << '\n';
+    std::cout << mode.description() << '\n';
+
+    for (std::size_t i = 0; i < mode.nombreEpreuves(); ++i) {
+        const std::string invite = std::string(mode.libelleEpreuve(i)) + " : ";
+        epreuves.emplace_back(lireNote(invite));
+    }
+
+    return ue.noteFinale(epreuves);
+}
+
+} // namespace uin

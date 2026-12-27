@@ -18,6 +18,7 @@ class Enseignant : public Personne {
         return "Enseignant";
     }
     Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite);
+    ~Enseignant() override;
 
     [[nodiscard]] Grade grade() const {
         return grade_;

@@ -1,6 +1,7 @@
 #include "uincampus/enseignant.hpp"
 #include <algorithm>
 #include <stdexcept>
+#include <print>
 #include <utility>
 
 namespace uin {
@@ -37,6 +38,10 @@ std::string_view titre(Grade grade) {
 Enseignant::Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite)
     : Personne{std::move(etatCivil)}, grade_{grade}, specialite_{std::move(specialite)} {
     verifierNonVide(specialite_, "La spécialité");
+}
+
+Enseignant::~Enseignant() {
+    std::println("(départ de {})", nomComplet());
 }
 
 std::string Enseignant::nomComplet() const {
