@@ -12,21 +12,9 @@ int main() {
     Promotion promotion{"L2 Reseaux et Telecommunications"};
 
     // Création des étudiants
-    Etudiant etudiant1{
-        Identite{
-            Matricule{"UIN-2026-001"},
-            "Garba",
-            "Ibrahim"
-        }
-    };
+    Etudiant etudiant1{Identite{Matricule{"UIN-2026-001"}, "Garba", "Ibrahim"}};
 
-    Etudiant etudiant2{
-        Identite{
-            Matricule{"UIN-2026-002"},
-            "Souley",
-            "Aicha"
-        }
-    };
+    Etudiant etudiant2{Identite{Matricule{"UIN-2026-002"}, "Souley", "Aicha"}};
 
     // Enregistrement des résultats
     etudiant1.enregistrerResultat(UE{"INF201", "Programmation C++", 5}, Note{15.0});
@@ -42,28 +30,16 @@ int main() {
     Matricule::Generateur generateur{2026, 2};
 
     for (int i = 3; i <= 200; ++i) {
-        Etudiant etudiant{
-            Identite{
-                generateur.suivant(),
-                "Test",
-                "Etudiant"
-            }
-        };
+        Etudiant etudiant{Identite{generateur.suivant(), "Test", "Etudiant"}};
         promotion.inscrire(std::move(etudiant));
     }
 
     std::println("200 etudiants inscrits avec succes.");
 
     try {
-        Etudiant etudiant201{
-            Identite{
-                generateur.suivant(),
-                "Test",
-                "Etudiant"
-            }
-        };
+        Etudiant etudiant201{Identite{generateur.suivant(), "Test", "Etudiant"}};
         promotion.inscrire(std::move(etudiant201));
-    } catch (const std::length_error& erreur) {
+    } catch (const std::length_error &erreur) {
         std::println("Inscription du 201e etudiant refusee : {}", erreur.what());
     }
 
@@ -72,7 +48,7 @@ int main() {
     // Recherche
     std::println("\n=== RECHERCHE ===");
 
-    const Etudiant* trouve = promotion.chercher("UIN-2026-001");
+    const Etudiant *trouve = promotion.chercher("UIN-2026-001");
 
     if (trouve != nullptr) {
         std::println("Etudiant trouve : {}", trouve->matricule());
@@ -83,25 +59,15 @@ int main() {
     // Classement
     std::println("\n=== CLASSEMENT ===");
 
-    for (const Promotion::LigneClassement& ligne : promotion.classement()) {
-        std::println(
-            "Rang {} : {} : moyenne = {:.2f}/20",
-            ligne.rang,
-            ligne.etudiant->matricule(),
-            ligne.etudiant->moyenne()
-        );
+    for (const Promotion::LigneClassement &ligne : promotion.classement()) {
+        std::println("Rang {} : {} : moyenne = {:.2f}/20", ligne.rang, ligne.etudiant->matricule(),
+                     ligne.etudiant->moyenne());
     }
 
     // Suppression
-    std::println(
-        "\nSuppression UIN-2026-002 : {}",
-        promotion.retirer("UIN-2026-002")
-    );
+    std::println("\nSuppression UIN-2026-002 : {}", promotion.retirer("UIN-2026-002"));
 
-    std::println(
-        "UIN-2026-002 inscrit : {}",
-        promotion.estInscrit("UIN-2026-002")
-    );
+    std::println("UIN-2026-002 inscrit : {}", promotion.estInscrit("UIN-2026-002"));
 
     return 0;
 }

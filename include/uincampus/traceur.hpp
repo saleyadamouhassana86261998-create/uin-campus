@@ -7,22 +7,19 @@
 namespace uin {
 
 class Traceur {
-public:
+  public:
     // Constructeur classique
-    explicit Traceur(std::string nom)
-        : nom_{std::move(nom)} {
+    explicit Traceur(std::string nom) : nom_{std::move(nom)} {
         std::println("+ construction de {}", nom_);
     }
 
     // Constructeur de copie
-    Traceur(const Traceur& autre)
-        : nom_{autre.nom_} {
+    Traceur(const Traceur &autre) : nom_{autre.nom_} {
         std::println("* copie de {}", nom_);
     }
 
     // Constructeur de déplacement noexcept
-    Traceur(Traceur&& autre) noexcept
-        : nom_{std::move(autre.nom_)} {
+    Traceur(Traceur &&autre) noexcept : nom_{std::move(autre.nom_)} {
         std::println("> déplacement de {}", nom_);
     }
 
@@ -31,7 +28,7 @@ public:
         std::println("- destruction de {}", nom_);
     }
 
-private:
+  private:
     std::string nom_;
 };
 

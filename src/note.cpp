@@ -19,3 +19,19 @@ Note Note::depuisBareme(double valeur, double bareme) {
 }
 
 } // namespace uin
+
+namespace uin {
+
+std::ostream &operator<<(std::ostream &os, const Note &note) {
+    return os << note.valeur();
+}
+
+Note operator""_note(long double valeur) {
+    return Note{static_cast<double>(valeur)};
+}
+
+Note operator""_note(unsigned long long valeur) {
+    return Note{static_cast<double>(valeur)};
+}
+
+} // namespace uin

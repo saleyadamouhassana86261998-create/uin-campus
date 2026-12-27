@@ -22,6 +22,7 @@ carte_campus.cpp
     administratif.cpp
     examen.cpp
     matricule.cpp
+    matrice.cpp
 )
 
 add_library(uin::core ALIAS uincampus_core)

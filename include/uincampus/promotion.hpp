@@ -10,12 +10,12 @@
 namespace uin {
 
 class Promotion {
-public:
+  public:
     static constexpr std::size_t effectifMax = 200;
 
     struct LigneClassement {
         int rang;
-        const Etudiant* etudiant;
+        const Etudiant *etudiant;
     };
 
     explicit Promotion(std::string nom);
@@ -24,17 +24,17 @@ public:
 
     [[nodiscard]] bool estInscrit(std::string_view matricule) const;
 
-    [[nodiscard]] const Etudiant* chercher(std::string_view matricule) const;
+    [[nodiscard]] const Etudiant *chercher(std::string_view matricule) const;
 
     bool retirer(std::string_view matricule);
 
     [[nodiscard]] std::vector<LigneClassement> classement() const;
 
-    [[nodiscard]] const std::string& nom() const {
+    [[nodiscard]] const std::string &nom() const {
         return nom_;
     }
 
-private:
+  private:
     std::string nom_;
     std::vector<Etudiant> etudiants_;
 };

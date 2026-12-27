@@ -24,22 +24,21 @@ struct ResultatUE {
 };
 
 class Etudiant : public Personne {
-public:
+  public:
     [[nodiscard]] std::string_view statut() const override {
         return "Étudiant";
     }
 
     explicit Etudiant(Identite identite);
-    Etudiant(Identite identite,
-             std::initializer_list<ResultatUE> resultats);
+    Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const {
-        return matricule_.texte();
+    [[nodiscard]] const Matricule &matricule() const {
+        return matricule_;
     }
 
     void enregistrerResultat(UE ue, Note note);
 
-    [[nodiscard]] const std::vector<ResultatUE>& resultats() const {
+    [[nodiscard]] const std::vector<ResultatUE> &resultats() const {
         return resultats_;
     }
 
@@ -47,12 +46,14 @@ public:
         return !resultats_.empty();
     }
 
+    [[nodiscard]] const ResultatUE &meilleurResultat() const;
+
     [[nodiscard]] double moyenne() const;
     [[nodiscard]] int creditsObtenus() const;
     [[nodiscard]] int creditsInscrits() const;
     [[nodiscard]] Mention mention() const;
 
-private:
+  private:
     Matricule matricule_;
     std::vector<ResultatUE> resultats_;
 };

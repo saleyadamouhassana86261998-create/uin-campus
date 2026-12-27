@@ -5,7 +5,6 @@
 #include <stdexcept>
 #include <vector>
 
-
 class Fragile {
   public:
     explicit Fragile(bool echouer) : premier_{"premier"}, second_{"second"} {

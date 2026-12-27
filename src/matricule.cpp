@@ -34,14 +34,10 @@ bool Matricule::estValide(std::string_view texte) {
     int annee = std::stoi(std::string{texte.substr(4, 4)});
     int numero = std::stoi(std::string{texte.substr(9, 3)});
 
-    return annee >= 1000 && annee <= 9999
-           && numero >= 1 && numero <= numeroMax;
+    return annee >= 1000 && annee <= 9999 && numero >= 1 && numero <= numeroMax;
 }
 
-Matricule::Matricule(std::string texte)
-    : texte_{std::move(texte)},
-      annee_{0},
-      numero_{0} {
+Matricule::Matricule(std::string texte) : texte_{std::move(texte)}, annee_{0}, numero_{0} {
 
     if (!estValide(texte_)) {
         throw std::invalid_argument("Format de matricule invalide");
@@ -52,8 +48,7 @@ Matricule::Matricule(std::string texte)
 }
 
 Matricule::Generateur::Generateur(int annee, int dernierNumero)
-    : annee_{annee},
-      dernierNumero_{dernierNumero} {
+    : annee_{annee}, dernierNumero_{dernierNumero} {
 
     if (annee < 1000 || annee > 9999) {
         throw std::invalid_argument("Année invalide");
@@ -71,12 +66,15 @@ Matricule Matricule::Generateur::suivant() {
 
     ++dernierNumero_;
 
-    return Matricule{
-        std::format("{}-{:04}-{:03}",
-                    Matricule::prefixe,
-                    annee_,
-                    dernierNumero_)
-    };
+    return Matricule{std::format("{}-{:04}-{:03}", Matricule::prefixe, annee_, dernierNumero_)};
+}
+
+} // namespace uin
+
+namespace uin {
+
+std::ostream &operator<<(std::ostream &os, const Matricule &matricule) {
+    return os << matricule.texte();
 }
 
 } // namespace uin

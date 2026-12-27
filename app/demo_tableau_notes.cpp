@@ -8,8 +8,7 @@
 static_assert(std::is_copy_constructible_v<TableauNotes>);
 static_assert(std::is_nothrow_move_constructible_v<TableauNotes>);
 
-int main()
-{
+int main() {
     // Construction
     TableauNotes a{3};
     a[0] = 12.0;

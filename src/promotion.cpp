@@ -12,8 +12,7 @@ static_assert(std::is_nothrow_move_constructible_v<Note>);
 static_assert(std::is_nothrow_move_constructible_v<UE>);
 static_assert(std::is_nothrow_move_constructible_v<Etudiant>);
 
-Promotion::Promotion(std::string nom)
-    : nom_{std::move(nom)} {
+Promotion::Promotion(std::string nom) : nom_{std::move(nom)} {
 
     if (nom_.empty()) {
         throw std::invalid_argument("Le nom de la promotion est vide");
@@ -21,7 +20,7 @@ Promotion::Promotion(std::string nom)
 }
 
 void Promotion::inscrire(Etudiant etudiant) {
-    if (estInscrit(etudiant.matricule())) {
+    if (estInscrit(etudiant.matricule().texte())) {
         throw std::invalid_argument("Cet étudiant est déjà inscrit");
     }
 
@@ -36,8 +35,8 @@ bool Promotion::estInscrit(std::string_view matricule) const {
     return chercher(matricule) != nullptr;
 }
 
-const Etudiant* Promotion::chercher(std::string_view matricule) const {
-    for (const Etudiant& etudiant : etudiants_) {
+const Etudiant *Promotion::chercher(std::string_view matricule) const {
+    for (const Etudiant &etudiant : etudiants_) {
         if (etudiant.matricule() == matricule) {
             return &etudiant;
         }
@@ -47,12 +46,9 @@ const Etudiant* Promotion::chercher(std::string_view matricule) const {
 }
 
 bool Promotion::retirer(std::string_view matricule) {
-    auto position = std::ranges::find_if(
-        etudiants_,
-        [matricule](const Etudiant& etudiant) {
-            return etudiant.matricule() == matricule;
-        }
-    );
+    auto position = std::ranges::find_if(etudiants_, [matricule](const Etudiant &etudiant) {
+        return etudiant.matricule() == matricule;
+    });
 
     if (position == etudiants_.end()) {
         return false;
@@ -63,21 +59,17 @@ bool Promotion::retirer(std::string_view matricule) {
 }
 
 std::vector<Promotion::LigneClassement> Promotion::classement() const {
-    std::vector<const Etudiant*> resultat;
+    std::vector<const Etudiant *> resultat;
 
-    for (const Etudiant& etudiant : etudiants_) {
+    for (const Etudiant &etudiant : etudiants_) {
         if (etudiant.aDesResultats()) {
             resultat.push_back(&etudiant);
         }
     }
 
-    std::ranges::stable_sort(
-        resultat,
-        [](const Etudiant* a, const Etudiant* b) {
-            return arrondir(a->moyenne(), 2)
-                   > arrondir(b->moyenne(), 2);
-        }
-    );
+    std::ranges::stable_sort(resultat, [](const Etudiant *a, const Etudiant *b) {
+        return arrondir(a->moyenne(), 2) > arrondir(b->moyenne(), 2);
+    });
 
     std::vector<LigneClassement> lignes;
     lignes.reserve(resultat.size());
@@ -92,10 +84,7 @@ std::vector<Promotion::LigneClassement> Promotion::classement() const {
             rang = static_cast<int>(i) + 1;
         }
 
-        lignes.push_back({
-            .rang = rang,
-            .etudiant = resultat[i]
-        });
+        lignes.push_back({.rang = rang, .etudiant = resultat[i]});
 
         moyennePrecedente = moyenneActuelle;
     }

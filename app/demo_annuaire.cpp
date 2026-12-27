@@ -5,16 +5,9 @@ int main() {
     using namespace uin;
 
     Etudiant etudiant{
-        Identite{
-            .matricule = Matricule{"UIN-2026-042"},
-            .nom = "Garba",
-            .prenom = "Ibrahim"
-        }
-    };
+        Identite{.matricule = Matricule{"UIN-2026-042"}, .nom = "Garba", .prenom = "Ibrahim"}};
 
-    Annuaire annuaire{
-        &etudiant
-    };
+    Annuaire annuaire{&etudiant};
 
     annuaire.afficher();
 
