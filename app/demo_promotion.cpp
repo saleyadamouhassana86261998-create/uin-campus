@@ -18,11 +18,16 @@ int main() {
     Etudiant etudiant1{Identite{Matricule{"UIN-2026-001"}, "Garba", "Ibrahim"}};
 
     Etudiant etudiant2{Identite{Matricule{"UIN-2026-002"}, "Souley", "Aicha"}};
+    Etudiant etudiant3{Identite{Matricule{"UIN-2026-003"}, "Moussa", "Issa"}};
 
     etudiant1.enregistrerResultat(ueProgrammation, Note{15.0});
     etudiant2.enregistrerResultat(ueProgrammation, Note{15.0});
+    etudiant3.enregistrerResultat(ueProgrammation, Note{16.0});
 
-    std::println("UE partagee par les deux etudiants : {}", ueProgrammation.use_count());
+    ueProgrammation.reset();
+
+    std::println("UE partagee par le semestre et trois etudiants : {}",
+                 etudiant1.resultats().front().ue.use_count());
 
     promotion.inscrire(etudiant1);
     promotion.inscrire(etudiant2);
