@@ -12,6 +12,7 @@ carte_campus.cpp
     calculs.cpp
     note.cpp
     import.cpp
+    csv.cpp
     ue.cpp
     semestre.cpp
     etudiant.cpp

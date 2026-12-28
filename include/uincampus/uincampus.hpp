@@ -18,3 +18,4 @@
 #include "uincampus/evaluation.hpp"
 #include "uincampus/promotion.hpp"
 #include "uincampus/semestre.hpp"
+#include "uincampus/csv.hpp"
