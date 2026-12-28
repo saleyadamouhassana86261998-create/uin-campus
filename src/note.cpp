@@ -1,26 +1,49 @@
 #include "uincampus/note.hpp"
+
+#include <cmath>
 #include <format>
 #include <stdexcept>
 
 namespace uin {
 
+namespace {
+
+std::string messageNoteInvalide(double valeur) {
+    return std::format(
+        "Note invalide : {} (attendu entre {} et {})",
+        valeur,
+        noteMin,
+        noteMax
+    );
+}
+
+} // namespace
+
 Note::Note(double valeur) : valeur_{valeur} {
     if (!estNoteValide(valeur_)) {
-        throw std::invalid_argument(
-            std::format("Note invalide : {} (attendu entre {} et {})", valeur_, noteMin, noteMax));
+        throw std::invalid_argument(messageNoteInvalide(valeur_));
     }
+}
+
+std::expected<Note, std::string> Note::essayer(double valeur) {
+    if (!estNoteValide(valeur)) {
+        return std::unexpected(messageNoteInvalide(valeur));
+    }
+
+    return Note{valeur};
 }
 
 Note Note::depuisBareme(double valeur, double bareme) {
-    if (!(bareme > 0.0)) {
-        throw std::invalid_argument(std::format("Barème invalide : {}", bareme));
+    if (!std::isfinite(bareme) || bareme <= 0.0) {
+        throw std::invalid_argument("Bareme invalide.");
     }
+
+    if (!std::isfinite(valeur) || valeur < 0.0 || valeur > bareme) {
+        throw std::invalid_argument("Note hors bareme.");
+    }
+
     return Note{valeur * noteMax / bareme};
 }
-
-} // namespace uin
-
-namespace uin {
 
 std::ostream &operator<<(std::ostream &os, const Note &note) {
     return os << note.valeur();

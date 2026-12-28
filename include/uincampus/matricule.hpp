@@ -51,6 +51,7 @@ class Matricule::Generateur {
   public:
     explicit Generateur(int annee, int dernierNumero = 0);
 
+    // Garantie forte : si une erreur survient, le compteur reste inchangé.
     [[nodiscard]] Matricule suivant();
 
   private:

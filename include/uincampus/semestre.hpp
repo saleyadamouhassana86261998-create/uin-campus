@@ -14,6 +14,7 @@ class Semestre {
   public:
     explicit Semestre(std::string libelle);
 
+    // Garantie forte : en cas d'erreur, le semestre reste inchangé.
     [[nodiscard]] std::shared_ptr<const UE> ajouterUE(UE ue);
 
     [[nodiscard]] std::shared_ptr<const UE> chercher(std::string_view code) const;

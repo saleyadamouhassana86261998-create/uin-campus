@@ -1,5 +1,5 @@
 #include "uincampus/matricule.hpp"
-
+#include "uincampus/erreurs.hpp"
 #include <format>
 #include <stdexcept>
 #include <utility>
@@ -61,12 +61,19 @@ Matricule::Generateur::Generateur(int annee, int dernierNumero)
 
 Matricule Matricule::Generateur::suivant() {
     if (dernierNumero_ >= Matricule::numeroMax) {
-        throw std::length_error("Plus aucun matricule disponible");
+        throw CapaciteAtteinte("Plus aucun matricule disponible");
     }
+
+    Matricule nouveau{
+        std::format("{}-{:04}-{:03}",
+                    Matricule::prefixe,
+                    annee_,
+                    dernierNumero_ + 1)
+    };
 
     ++dernierNumero_;
 
-    return Matricule{std::format("{}-{:04}-{:03}", Matricule::prefixe, annee_, dernierNumero_)};
+    return nouveau;
 }
 
 } // namespace uin

@@ -1,5 +1,6 @@
 #include "uincampus/promotion.hpp"
 #include "uincampus/calculs.hpp"
+#include "uincampus/erreurs.hpp"
 
 #include <algorithm>
 #include <stdexcept>
@@ -13,7 +14,6 @@ static_assert(std::is_nothrow_move_constructible_v<UE>);
 static_assert(std::is_nothrow_move_constructible_v<Etudiant>);
 
 Promotion::Promotion(std::string nom) : nom_{std::move(nom)} {
-
     if (nom_.empty()) {
         throw std::invalid_argument("Le nom de la promotion est vide");
     }
@@ -21,11 +21,11 @@ Promotion::Promotion(std::string nom) : nom_{std::move(nom)} {
 
 void Promotion::inscrire(Etudiant etudiant) {
     if (estInscrit(etudiant.matricule().texte())) {
-        throw std::invalid_argument("Cet étudiant est déjà inscrit");
+        throw ConflitDonnees("Cet étudiant est déjà inscrit");
     }
 
     if (etudiants_.size() >= effectifMax) {
-        throw std::length_error("La promotion est pleine");
+        throw CapaciteAtteinte("La promotion est pleine");
     }
 
     etudiants_.push_back(std::move(etudiant));
@@ -46,9 +46,12 @@ const Etudiant *Promotion::chercher(std::string_view matricule) const {
 }
 
 bool Promotion::retirer(std::string_view matricule) {
-    auto position = std::ranges::find_if(etudiants_, [matricule](const Etudiant &etudiant) {
-        return etudiant.matricule() == matricule;
-    });
+    auto position = std::ranges::find_if(
+        etudiants_,
+        [matricule](const Etudiant &etudiant) {
+            return etudiant.matricule() == matricule;
+        }
+    );
 
     if (position == etudiants_.end()) {
         return false;

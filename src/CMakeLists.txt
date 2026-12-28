@@ -11,6 +11,7 @@ carte_campus.cpp
     saisie.cpp
     calculs.cpp
     note.cpp
+    import.cpp
     ue.cpp
     semestre.cpp
     etudiant.cpp

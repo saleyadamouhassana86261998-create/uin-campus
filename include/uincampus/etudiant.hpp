@@ -37,6 +37,7 @@ class Etudiant : public Personne {
         return matricule_;
     }
 
+    // Garantie forte : en cas d'erreur, les résultats restent inchangés.
     void enregistrerResultat(std::shared_ptr<const UE> ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE> &resultats() const {

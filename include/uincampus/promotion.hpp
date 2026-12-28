@@ -20,12 +20,14 @@ class Promotion {
 
     explicit Promotion(std::string nom);
 
+    // Garantie forte : en cas d'erreur, la promotion reste inchangée.
     void inscrire(Etudiant etudiant);
 
     [[nodiscard]] bool estInscrit(std::string_view matricule) const;
 
     [[nodiscard]] const Etudiant *chercher(std::string_view matricule) const;
 
+    // Garantie forte : en cas d'erreur, la promotion reste inchangée.
     bool retirer(std::string_view matricule);
 
     [[nodiscard]] std::vector<LigneClassement> classement() const;
